@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>QCM Physique-Chimie - Première</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #74b9ff, #a29bfe);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding-top: 40px;
+    }
+    h1 {
+      text-align: center;
+      color: #2d3436;
+      margin-bottom: 20px;
+      font-size: 28px;
+    }
+    .container {
+      width: 90%;
+      max-width: 700px;
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      animation: fadeIn 0.8s ease-in-out;
+    }
+    .question {
+      display: none;
+      padding: 20px;
+      border-radius: 12px;
+      background: #f9f9f9;
+      margin-bottom: 20px;
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.05);
+      animation: slideIn 0.5s ease-in-out;
+    }
+    .question.active {
+      display: block;
+    }
+    .question p {
+      font-weight: bold;
+      font-size: 18px;
+      color: #2d3436;
+    }
+    label {
+      display: block;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 8px;
+      background: #ecf0f1;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    input[type=radio] {
+      margin-right: 10px;
+    }
+    label:hover {
+      background: #dfe6e9;
+    }
+    button {
+      margin-top: 15px;
+      padding: 12px 25px;
+      font-size: 16px;
+      border: none;
+      border-radius: 10px;
+      background: #0984e3;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #0652dd;
+    }
+    .feedback {
+      margin-top: 12px;
+      font-weight: bold;
+      font-size: 16px;
+    }
+    .correct {
+      color: #27ae60;
+    }
+    .incorrect {
+      color: #d63031;
+    }
+    #result {
+      text-align: center;
+      font-weight: bold;
+      font-size: 22px;
+      margin-top: 20px;
+      color: #2d3436;
+      background: #ffeaa7;
+      padding: 15px;
+      border-radius: 12px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateX(-30px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>QCM Physique-Chimie - Première</h1>
+
+  <form id="quizForm">
+
+    <!-- Question 1 -->
+    <div class="question active" data-answer="Newton (N)">
+      <p>1. L’unité de la force dans le S.I. est :</p>
+      <label><input type="radio" name="q1" value="Joule (J)"> Joule (J)</label>
+      <label><input type="radio" name="q1" value="Newton (N)"> Newton (N)</label>
+      <label><input type="radio" name="q1" value="Pascal (Pa)"> Pascal (Pa)</label>
+      <label><input type="radio" name="q1" value="Watt (W)"> Watt (W)</label>
+      <button type="button" onclick="valider(0)">Valider</button>
+      <div class="feedback"></div>
+    </div>
+
+    <!-- Question 2 -->
+    <div class="question" data-answer="Vitesse">
+      <p>2. Une grandeur vectorielle parmi les suivantes est :</p>
+      <label><input type="radio" name="q2" value="Masse"> Masse</label>
+      <label><input type="radio" name="q2" value="Vitesse"> Vitesse</label>
+      <label><input type="radio" name="q2" value="Température"> Température</label>
+      <label><input type="radio" name="q2" value="Énergie"> Énergie</label>
+      <button type="button" onclick="valider(1)">Valider</button>
+      <div class="feedback"></div>
+    </div>
+
+    <!-- Question 3 -->
+    <div class="question" data-answer="½·m·v²">
+      <p>3. L’énergie cinétique s’exprime par :</p>
+      <label><input type="radio" name="q3" value="m·g·h"> m·g·h</label>
+      <label><input type="radio" name="q3" value="½·m·v²"> ½·m·v²</label>
+      <label><input type="radio" name="q3" value="U·I·t"> U·I·t</label>
+      <label><input type="radio" name="q3" value="P·ΔV"> P·ΔV</label>
+      <button type="button" onclick="valider(2)">Valider</button>
+      <div class="feedback"></div>
+    </div>
+
+    <!-- Question 4 -->
+    <div class="question" data-answer="3,0 × 10⁸ m/s">
+      <p>4. La vitesse de la lumière dans le vide vaut environ :</p>
+      <label><input type="radio" name="q4" value="3,0 × 10⁶ m/s"> 3,0 × 10⁶ m/s</label>
+      <label><input type="radio" name="q4" value="3,0 × 10⁸ m/s"> 3,0 × 10⁸ m/s</label>
+      <label><input type="radio" name="q4" value="3,0 × 10¹⁰ m/s"> 3,0 × 10¹⁰ m/s</label>
+      <label><input type="radio" name="q4" value="3,0 × 10⁴ m/s"> 3,0 × 10⁴ m/s</label>
+      <button type="button" onclick="valider(3)">Valider</button>
+      <div class="feedback"></div>
+    </div>
+
+    <!-- Question 5 -->
+    <div class="question" data-answer="C = n / V">
+      <p>5. La concentration molaire C est donnée par :</p>
+      <label><input type="radio" name="q5" value="C = m / V"> C = m / V</label>
+      <label><input type="radio" name="q5" value="C = V / n"> C = V / n</label>
+      <label><input type="radio" name="q5" value="C = n / V"> C = n / V</label>
+      <label><input type="radio" name="q5" value="C = n · V"> C = n · V</label>
+      <button type="button" onclick="valider(4)">Valider</button>
+      <div class="feedback"></div>
+    </div>
+
+    <!-- Question 6 -->
+    <div class="question" data-answer="Proton">
+      <p>6. Quelle particule est chargée positivement ?</p>
+      <label><input type="radio" name="q6" value="Proton"> Proton</label>
+      <label><input type="radio" name="q6" value="Neutron"> Neutron</label>
+      <label><input type="radio" name="q6" value="Électron"> Électron</label>
+      <label><input type="radio" name="q6" value="Photon"> Photon</label>
+      <button type="button" onclick="valider(5)">Valider</button>
+      <div class="feedback"></div>
+    </div>
+
+    <!-- Question 7 -->
+    <div class="question" data-answer="Cède un proton (H⁺)">
+      <p>7. Dans une réaction acido-basique, un acide :</p>
+      <label><input type="radio" name="q7" value="Cède un proton (H⁺)"> Cède un proton (H⁺)</label>
+      <label><input type="radio" name="q7" value="Capture un proton (H⁺)"> Capture un proton (H⁺)</label>
+      <label><input type="radio" name="q7" value="Perd un électron"> Perd un électron</label>
+      <label><input type="radio" name="q7" value="Capture un neutron"> Capture un neutron</label>
+      <button type="button" onclick="valider(6)">Valider</button>
+      <div class="feedback"></div>
+    </div>
+
+    <!-- Question 8 -->
+    <div class="question" data-answer="U = R·I">
+      <p>8. La loi d’Ohm s’écrit :</p>
+      <label><input type="radio" name="q8" value="U = R·I"> U = R·I</label>
+      <label><input type="radio" name="q8" value="P = U·I"> P = U·I</label>
+      <label><input type="radio" name="q8" value="E = m·c²"> E = m·c²</label>
+      <label><input type="radio" name="q8" value="Q = m·c·ΔT"> Q = m·c·ΔT</label>
+      <button type="button" onclick="valider(7)">Valider</button>
+      <div class="feedback"></div>
+    </div>
+
+    <!-- Question 9 -->
+    <div class="question" data-answer="ρ = m / V">
+      <p>9. La masse volumique ρ s’exprime par :</p>
+      <label><input type="radio" name="q9" value="ρ = m / V"> ρ = m / V</label>
+      <label><input type="radio" name="q9" value="ρ = V / m"> ρ = V / m</label>
+      <label><input type="radio" name="q9" value="m / n"> m / n</label>
+      <label><input type="radio" name="q9" value="n / V"> n / V</label>
+      <button type="button" onclick="valider(8)">Valider</button>
+      <div class="feedback"></div>
+    </div>
+
+    <!-- Question 10 -->
+    <div class="question" data-answer="6,67 × 10⁻¹¹ N·m²·kg⁻²">
+      <p>10. La constante de gravitation universelle G vaut environ :</p>
+      <label><input type="radio" name="q10" value="6,67 × 10⁻¹¹ N·m²·kg⁻²"> 6,67 × 10⁻¹¹ N·m²·kg⁻²</label>
+      <label><input type="radio" name="q10" value="9,81 N·kg⁻¹"> 9,81 N·kg⁻¹</label>
+      <label><input type="radio" name="q10" value="3,00 × 10⁸ m/s"> 3,00 × 10⁸ m/s</label>
+      <label><input type="radio" name="q10" value="6,02 × 10²³ mol⁻¹"> 6,02 × 10²³ mol⁻¹</label>
+      <button type="button" onclick="valider(9)">Valider</button>
+      <div class="feedback"></div>
+    </div>
+
+  </form>
+
+  <div id="result"></div>
+</div>
+
+<script>
+let score = 0;
+
+function valider(index) {
+  const questions = document.querySelectorAll('.question');
+  const currentQ = questions[index];
+  const radios = currentQ.querySelectorAll('input[type=radio]');
+  const feedback = currentQ.querySelector('.feedback');
+  const bonneReponse = currentQ.dataset.answer;
+
+  let choix = null;
+  radios.forEach(r => {
+    if (r.checked) choix = r.value;
+  });
+
+  if (!choix) {
+    alert("⚠️ Choisis une réponse avant de valider !");
+    return;
+  }
+
+  if (choix === bonneReponse) {
+    feedback.textContent = "✅ Bonne réponse !";
+    feedback.className = "feedback correct";
+    score++;
+  } else {
+    feedback.textContent = "❌ Mauvaise réponse. La bonne réponse était : " + bonneReponse;
+    feedback.className = "feedback incorrect";
+  }
+
+  setTimeout(() => {
+    currentQ.classList.remove('active');
+    if (questions[index + 1]) {
+      questions[index + 1].classList.add('active');
+    } else {
+      document.getElementById('result').textContent =
+        "Ton score final : " + score + " / " + questions.length;
+    }
+  }, 1800);
+}
+</script>
+
+</body>
+</html>
